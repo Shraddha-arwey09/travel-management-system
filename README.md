@@ -106,3 +106,50 @@ MySQL is used to store:
 - Online payment integration
 - Email booking confirmations
 - Booking history and reports
+
+
+## API Documentation – Swagger
+
+This project uses Swagger UI (OpenAPI) to document and test REST APIs.
+
+### Access Swagger UI
+
+Start the Spring Boot application and open:
+
+http://localhost:8080/swagger-ui/index.html
+
+OpenAPI JSON documentation:
+
+http://localhost:8080/v3/api-docs
+
+### Authentication using JWT
+
+1. Register a new user using `POST /api/auth/register`.
+2. Login using `POST /api/auth/login`.
+3. Copy the JWT token from the login response.
+4. Click the **Authorize** button in Swagger UI.
+5. Paste your JWT token and click Authorize.
+6. You can now access protected APIs based on your assigned role.
+
+### API Modules
+
+- **Authentication:** User registration and login.
+- **Flight Management:** Create, view, update, delete and search flights.
+- **Booking Management:** Create, view, update and cancel bookings.
+
+### Role-Based Access
+
+| Role | Permissions |
+|---|---|
+| USER | View flights and manage own bookings |
+| ADMIN | Manage flights and access booking APIs |
+
+### Testing
+
+The project includes JUnit and Mockito tests for service and controller layers.
+
+Run all tests using Maven:
+
+```bash
+mvn test
+```
