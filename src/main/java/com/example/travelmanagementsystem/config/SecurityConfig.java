@@ -1,5 +1,4 @@
 
-
 package com.example.travelmanagementsystem.config;
 
 import com.example.travelmanagementsystem.security.CustomUserDetailsService;
@@ -25,7 +24,7 @@ import org.springframework.http.HttpMethod;
 @Configuration
 public class SecurityConfig {
 
-    // Encrypts passwords before storing them in the database
+    // Encrypt passwords before storing them in the database
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -38,13 +37,13 @@ public class SecurityConfig {
         return configuration.getAuthenticationManager();
     }
 
-    // Connects our database users with Spring Security
+    // Connects database users with Spring Security
     @Bean
     public AuthenticationProvider authenticationProvider(
             CustomUserDetailsService userDetailsService,
             PasswordEncoder passwordEncoder) {
 
-        // Loads user details from our MySQL database
+        // Loads user details from MySQL
         DaoAuthenticationProvider provider =
                 new DaoAuthenticationProvider(userDetailsService);
 
@@ -62,21 +61,29 @@ public class SecurityConfig {
             AuthenticationProvider authenticationProvider) throws Exception {
 
         http
-                // Disable CSRF for our stateless REST APIs
+                // Disable CSRF for stateless REST APIs
                 .csrf(csrf -> csrf.disable())
 
                 // Do not create HTTP sessions
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
-                // Define which APIs are public and which require login
+                // Define public and protected API endpoints
                 .authorizeHttpRequests(auth -> auth
 
                         // Registration and login are public
                         .requestMatchers("/api/auth/**").permitAll()
 
-                        // Both USER and ADMIN can view and search flights
-                        .requestMatchers(HttpMethod.GET, "/api/flights", "/api/flights/**")
+                        // Swagger documentation is publicly accessible
+                        .requestMatchers(
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/v3/api-docs/**"
+                        ).permitAll()
+
+                        // USER and ADMIN can view and search flights
+                        .requestMatchers(HttpMethod.GET,
+                                "/api/flights", "/api/flights/**")
                         .hasAnyRole("USER", "ADMIN")
 
                         // Only ADMIN can add flights
@@ -91,13 +98,14 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE, "/api/flights/**")
                         .hasRole("ADMIN")
 
-                        // Both roles can access booking APIs
+                        // USER and ADMIN can access booking APIs
                         .requestMatchers("/api/bookings/**")
                         .hasAnyRole("USER", "ADMIN")
 
                         // All other requests require authentication
                         .anyRequest().authenticated()
                 )
+
                 // Return 401 when the user is not authenticated
                 .exceptionHandling(exception -> exception
                         .authenticationEntryPoint((request, response, authException) -> {
@@ -108,10 +116,10 @@ public class SecurityConfig {
                         })
                 )
 
-                // Use our MySQL-based authentication provider
+                // Use our MySQL authentication provider
                 .authenticationProvider(authenticationProvider)
 
-                // Check JWT tokens before Spring's username/password filter
+                // Check JWT before Spring's username/password filter
                 .addFilterBefore(
                         jwtAuthenticationFilter,
                         UsernamePasswordAuthenticationFilter.class

@@ -6,6 +6,7 @@
 
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- Spring Boot parent -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -13,17 +14,20 @@
         <relativePath/>
     </parent>
 
+    <!-- Project information -->
     <groupId>com.example</groupId>
     <artifactId>travel-management-system</artifactId>
     <version>0.0.1-SNAPSHOT</version>
 
     <name>travel-management-system</name>
-    <description>travel-management-system</description>
+    <description>Travel Management System</description>
 
+    <!-- Java version -->
     <properties>
         <java.version>17</java.version>
     </properties>
 
+    <!-- All project dependencies -->
     <dependencies>
 
         <!-- Spring Data JPA -->
@@ -87,28 +91,35 @@
             <optional>true</optional>
         </dependency>
 
-        <!-- General testing: JUnit 5, Mockito, Spring Test and AssertJ -->
+        <!-- Swagger / OpenAPI Documentation for Spring Boot 4 -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>3.2.1</version>
+        </dependency>
+
+        <!-- General Testing: JUnit, Mockito and Spring Test -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
 
-        <!-- JPA testing -->
+        <!-- JPA Testing -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa-test</artifactId>
             <scope>test</scope>
         </dependency>
 
-        <!-- Validation testing -->
+        <!-- Validation Testing -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation-test</artifactId>
             <scope>test</scope>
         </dependency>
 
-        <!-- Web MVC testing -->
+        <!-- Web MVC Testing -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
@@ -117,6 +128,7 @@
 
     </dependencies>
 
+    <!-- Maven Build Configuration -->
     <build>
         <plugins>
             <plugin>
