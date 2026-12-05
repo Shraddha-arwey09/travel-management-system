@@ -16,6 +16,7 @@ public class FlightService {
 
     private final FlightRepository flightRepository;
 
+    // Constructor injection
     public FlightService(FlightRepository flightRepository) {
         this.flightRepository = flightRepository;
     }
@@ -72,7 +73,6 @@ public class FlightService {
             LocalDate date) {
 
         LocalDateTime startDate = date.atStartOfDay();
-
         LocalDateTime endDate = date.atTime(23, 59, 59);
 
         return flightRepository
